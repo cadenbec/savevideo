@@ -1,6 +1,6 @@
 # Privacy Policy for SaveVideo
 
-**Last updated:** November 21, 2026
+**Last updated:** December 1, 2026
 
 SaveVideo ("we", "our", or "the extension") is committed to protecting your privacy. This Privacy Policy explains our practices regarding data collection and usage.
 
@@ -16,13 +16,17 @@ SaveVideo has a single, well-defined purpose: to detect and allow users to downl
 All network monitoring (`webRequest`, `declarativeNetRequest`) is performed strictly **locally on your device** within the Chrome browser sandbox to identify media files and apply required stream headers (e.g., Referer) directly between your browser and the content provider.
 
 ## 3. Permissions Usage
-- `tabs`, `activeTab`: Used solely to detect media requests associated with the currently open tab.
+- `tabs`: Used solely to detect media requests associated with the currently open tab and to keep a separate video list per tab.
 - `downloads`: Used solely to save media files to your computer when you click the Download button.
-- `storage`: Used solely to store your local settings (e.g., minimum file size filter, default format) and optional local download history on your device.
+- `storage`, `unlimitedStorage`: Used solely to store your local settings (e.g., minimum file size filter, default format), local download history and video previews on your device. Previews and history can exceed Chrome's default storage quota, which is why `unlimitedStorage` is requested. Nothing is uploaded.
+- `scripting`: Used to run a short read-only scan of the current page to find video elements, media meta tags and JSON-LD data that the content script missed. Page content is never modified.
+- `webRequest`: Used to observe response headers of the page you are on, in order to recognise media responses and read their real file size. Requests are not blocked or altered.
 - `declarativeNetRequest`: Used locally to maintain necessary media headers (such as Referer) so public video streams play and download properly.
-- `offscreen`: Used to process and concatenate HLS stream fragments and transcode audio to MP3 entirely offline within your browser.
+- `offscreen`: Used to process and concatenate HLS/DASH stream fragments and transcode audio to MP3 entirely offline within your browser.
+- `sidePanel`: Used to show the same video list in Chrome's side panel so downloads can continue while you browse.
 - `notifications`: Used solely to inform you when a media download has finished (can be disabled in settings).
 - `contextMenus`: Used to provide quick shortcut access to download options from the right-click menu.
+- Host permission on all sites: Required because a video can be on any page you visit; YouTube is excluded in the manifest and is not supported.
 
 ## 4. Third-Party Services
 SaveVideo does not integrate with any analytics services, advertising networks, or third-party trackers.
